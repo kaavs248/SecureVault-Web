@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            background-color:#0f172a;
+            color:white;
+
+            font-family:Arial, sans-serif;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            min-height:100vh;
+        }
+
+        .container{
+
+            background:#1e293b;
+
+            width:500px;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            box-shadow:0 0 20px rgba(0,0,0,0.4);
+        }
+
+        h1{
+
+            color:#38bdf8;
+
+            margin-bottom:10px;
+        }
+
+        p{
+
+            color:#cbd5e1;
+
+            margin-bottom:25px;
+        }
+
+        input[type="file"],
+        input[type="password"]{
+
+            width:100%;
+
+            padding:12px;
+
+            margin:10px 0;
+
+            border:none;
+
+            border-radius:10px;
+        }
+
+        button{
+
+            border:none;
+
+            padding:12px 25px;
+
+            margin:10px;
+
+            border-radius:10px;
+
+            cursor:pointer;
+
+            font-size:15px;
+
+            font-weight:bold;
+        }
+
+        .encrypt{
+
+            background:#22c55e;
+
+            color:white;
+        }
+
+        .decrypt{
+
+            background:#ef4444;
+
+            color:white;
+        }
+
+        button:hover{
+
+            opacity:0.9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔒 SecureVault</h1>
+
+        <p>AES File Encryption Platform</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="file"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button
+                class="encrypt"
+                type="submit"
+                name="action"
+                value="encrypt"
+            >
+                Encrypt
+            </button>
+
+            <button
+                class="decrypt"
+                type="submit"
+                name="action"
+                value="decrypt"
+            >
+                Decrypt
+            </button>
+
+        </form>
+        {% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+{% if download_file %}
+<br>
+
+<a href="/download?file={{ download_file }}">
+    <button class="encrypt">
+        Download File
+    </button>
+</a>
+{% endif %}
+    </div>
+
+</body>
+
+</html>
