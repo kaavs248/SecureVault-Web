@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+uploads/
+encrypted_files/
+decrypted_files/
+*.pyc
