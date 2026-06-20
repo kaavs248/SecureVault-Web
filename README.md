@@ -21,6 +21,25 @@ The project also implements SHA-256 integrity verification to ensure that decryp
 
 ---
 
+## Screenshots
+
+### ### Home Page
+![Home Page](screenshots/home.png)
+
+### Encryption Success
+![Encryption](screenshots/encrypt_success.png)
+
+### Integrity Verification
+![Integrity](screenshots/decrypt_success.png)
+
+### Encrypted Output
+![Encrypted Output](screenshots/sample_enc.png)
+
+### End-to-End Workflow
+![Workflow](screenshots/workflow.png)
+
+---
+
 ## Technologies Used
 
 * Python
