@@ -1,6 +1,7 @@
 import os
 from cryptography.fernet import Fernet
 from encryption.key_manager import generate_key
+from utils.hash_utils import calculate_hash
 
 
 def encrypt_file(filepath, password):
@@ -13,7 +14,7 @@ def encrypt_file(filepath, password):
         data = file.read()
 
     encrypted_data = fernet.encrypt(data)
-
+    file_hash = calculate_hash(filepath)
   
     filename = os.path.basename(filepath)
 
@@ -23,6 +24,11 @@ def encrypt_file(filepath, password):
 )
 
     with open(output_path, "wb") as file:
-        file.write(salt + encrypted_data)
+        file.write(
+    file_hash.encode() +
+    b"\n" +
+    salt +
+    encrypted_data
+)
 
     return output_path

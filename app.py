@@ -21,11 +21,27 @@ def home():
 
     if request.method == "POST":
 
-        uploaded_file = request.files["file"]
+        uploaded_file = request.files.get("file")
 
-        password = request.form["password"]
+        if not uploaded_file or uploaded_file.filename == "":
+            message = "❌ Please select a file."
+            return render_template(
+                "index.html",
+                message=message,
+                download_file=download_file
+            )
 
-        action = request.form["action"]
+        password = request.form.get("password", "")
+
+        if password.strip() == "":
+            message = "❌ Please enter a password."
+            return render_template(
+                "index.html",
+                message=message,
+                download_file=download_file
+            )
+
+        action = request.form.get("action")
 
         filepath = os.path.join(
             UPLOAD_FOLDER,
@@ -34,31 +50,43 @@ def home():
 
         uploaded_file.save(filepath)
 
-        if action == "encrypt":
+        try:
 
-            output = encrypt_file(
-                filepath,
-                password
-            )
+            if action == "encrypt":
 
-            message = "File encrypted successfully!"
-            download_file = output
+                output = encrypt_file(
+                    filepath,
+                    password
+                )
 
-        elif action == "decrypt":
-
-            output = decrypt_file(
-                filepath,
-                password
-            )
-
-            if output is None:
-
-                message = "Wrong password!"
-
-            else:
-
-                message = "File decrypted successfully!"
+                message = "✅ File encrypted successfully!"
                 download_file = output
+
+            elif action == "decrypt":
+
+                result = decrypt_file(
+                    filepath,
+                    password
+                )
+
+                if result is None:
+
+                    message = "❌ Wrong password or corrupted file!"
+
+                else:
+
+                    output, integrity_status = result
+
+                    message = (
+                        "✅ File decrypted successfully!<br>"
+                        + integrity_status
+                    )
+
+                    download_file = output
+
+        except Exception as e:
+
+            message = f"❌ Error: {str(e)}"
 
     return render_template(
         "index.html",
@@ -71,6 +99,9 @@ def home():
 def download():
 
     filepath = request.args.get("file")
+
+    if not filepath or not os.path.exists(filepath):
+        return "File not found", 404
 
     return send_file(
         filepath,
