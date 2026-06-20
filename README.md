@@ -26,7 +26,7 @@ The project also implements SHA-256 integrity verification to ensure that decryp
 
 ## Screenshots
 
-### ### Home Page
+### Home Page
 ![Home Page](screenshots/home.png)
 
 ### Encryption Success
