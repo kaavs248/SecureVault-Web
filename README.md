@@ -1,3 +1,6 @@
+🔒 SecureVault Web
+Secure File Encryption & Integrity Verification Platform
+
 # SecureVault Web
 
 ## Overview
